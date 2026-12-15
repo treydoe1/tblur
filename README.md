@@ -1,8 +1,18 @@
 # T Blur
 
-T Blur is an open-source motion blur effect for Adobe Premiere Pro. It estimates the motion
-in each frame with dense optical flow and blurs every pixel along its own motion, so moving
-objects get streaks that follow how they actually move.
+T Blur is an open-source motion blur effect for Adobe Premiere Pro. It uses dense optical
+flow to calculate **motion vectors** directly from your footage. Each vector estimates
+how far a pixel moves between frames and in which direction. Faster motion produces
+longer streaks, and different parts of the frame can blur in different directions.
+
+| Source | Motion Vectors | Output |
+| :---: | :---: | :---: |
+| ![Checkerboard moving to the right over a stationary grid](docs/motion-vectors/source.png) | ![Red shows rightward motion against a white background](docs/motion-vectors/vectors.png) | ![The checkerboard blurs horizontally while the grid stays sharp](docs/motion-vectors/output.png) |
+
+In Premiere's Effect Controls, set **View** to **Motion Vectors** and scrub through the clip.
+Hue shows direction, stronger colour means faster motion, and white means no detected motion.
+Here, red shows the checkerboard moving right. Switch back to **Output** to see the blur.
+The example uses a **Blur Amount** of 2.0.
 
 This is an alpha release (version 0.7.1). Expect rough edges, and keep backups of projects you
 use it in.
@@ -162,10 +172,8 @@ samples the blur takes along each streak. Higher settings are slower.
 gamma-encoded values, which keeps bright highlights bright when they are smeared. Turn it off to
 blend the encoded values directly.
 
-**View** (Output or Motion Vectors; default Output): Output shows the blurred frame. Motion
-Vectors shows the motion field the blur uses as a colour image: the hue is the direction of
-motion, the saturation is its speed, and white means no motion. Use it to see what T Blur
-detects.
+**View** (Output or Motion Vectors; default Output): choose Motion Vectors to see which
+movements T Blur picks up as you adjust Motion Sensitivity. Choose Output to see the blur.
 
 **Use Source Frame Rate** (default on; Premiere Pro only): when a clip's own frame rate is
 clearly higher than the sequence's (for example 119.88 fps footage in a 23.976 fps sequence),
@@ -180,13 +188,15 @@ Release Notes, or, when the update check has found a newer release, the row is n
 available" and the button is named after that version. Clicking it opens the release page
 in your browser and does nothing else. It does not affect rendering and cannot be keyframed.
 
-## How it works
+## How motion vectors drive the blur
 
-For each frame, T Blur converts the current frame and its neighbouring frames (the previous
-and the next) to luma at the analysis resolution and estimates dense optical flow between them.
-It removes unreliable vectors, rejects scene cuts, and smooths the result into one motion vector
-per pixel. It then scales that field up to full resolution and renders the blur by gathering
-samples along each pixel's motion.
+T Blur compares the brightness patterns in the current frame with those in the previous
+and next frames. It estimates horizontal and vertical movement at the resolution set by
+**Quality**, rejects scene cuts and filters out unreliable motion estimates.
+
+T Blur then scales the motion vectors to the full frame size. For each pixel, it samples
+colours along the vector and blends them into a streak. **Blur Amount** scales the length
+of that streak, and **Max Blur (%)** caps it.
 
 When T Blur is applied to an adjustment layer, the neighbouring frames are the composite of
 the layers below, and they are fetched through Premiere Pro's GPU filter interface. The frames
