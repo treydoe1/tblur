@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.1
+
+- Updated `serde_json` from 1.0.154 to 1.0.157 to address RustSec advisories
+  RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659.
+- The rendering code and effect controls are unchanged.
+
 ## 0.7.0
 
 - FlowBlur is now called T Blur. The effect is under Video Effects, T Blur. The repository moved

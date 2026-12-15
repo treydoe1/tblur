@@ -4,7 +4,7 @@ T Blur is an open-source motion blur effect for Adobe Premiere Pro. It estimates
 in each frame with dense optical flow and blurs every pixel along its own motion, so moving
 objects get streaks that follow how they actually move.
 
-This is an alpha release (version 0.7.0). Expect rough edges, and keep backups of projects you
+This is an alpha release (version 0.7.1). Expect rough edges, and keep backups of projects you
 use it in.
 
 T Blur was called FlowBlur up to version 0.6.0. Installing T Blur removes an installed FlowBlur.
@@ -245,6 +245,9 @@ emptied when the Mac restarts.
 
 - Apple Silicon Macs only.
 - Tested only with Premiere Pro 2027.
+- On clips, previewing before export can change the blur slightly. In tests with 120 fps
+  footage on a 24 fps timeline, T Blur sometimes used timeline frames instead of adjacent
+  source frames after a preview. This also happens in 0.7.0.
 - Clips that run slightly slower than the timeline (for example 23.976 fps footage on a 25 fps
   timeline) can show the blur strength changing about once a second.
 - Slowed-down high-frame-rate clips that use Frame Blending or Optical Flow time interpolation
