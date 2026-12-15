@@ -1,9 +1,14 @@
 # T Blur
 
-T Blur is an open-source motion blur effect for Adobe Premiere Pro. It uses dense optical
-flow to calculate **motion vectors** directly from your footage. Each vector estimates
-how far a pixel moves between frames and in which direction. Faster motion produces
-longer streaks, and different parts of the frame can blur in different directions.
+T Blur is a free, open-source motion blur plug-in for Adobe Premiere Pro on Apple Silicon
+(M-series) Macs. We actively develop T Blur and use it in our own edits.
+
+**[Download T Blur 0.7.1](https://github.com/treydoe1/tblur/releases/download/v0.7.1/TBlur-0.7.1.pkg)** · Stable on M-series Macs running Premiere Pro 2027
+
+T Blur uses dense optical flow to calculate **motion vectors** directly from your footage.
+Each vector estimates how far a pixel moves between frames and in which direction. Faster
+motion produces longer streaks, and different parts of the frame can blur in different
+directions.
 
 | Source | Motion Vectors | Output |
 | :---: | :---: | :---: |
@@ -14,17 +19,11 @@ Hue shows direction, stronger colour means faster motion, and white means no det
 Here, red shows the checkerboard moving right. Switch back to **Output** to see the blur.
 The example uses a **Blur Amount** of 2.0.
 
-This is an alpha release (version 0.7.1). Expect rough edges, and keep backups of projects you
-use it in.
-
-T Blur was called FlowBlur up to version 0.6.0. Installing T Blur removes an installed FlowBlur.
-Projects that use the FlowBlur effect show it as missing, so apply T Blur to those clips again.
-
 ## Requirements
 
-- A Mac with Apple Silicon. Intel Macs are not supported.
+- A Mac with an Apple M-series chip.
 - macOS 11 or later.
-- Adobe Premiere Pro. T Blur has been tested only with Premiere Pro 2027.
+- Adobe Premiere Pro. We test playback, ProRes exports and saved projects in Premiere Pro 2027.
 
 ## Install
 
@@ -37,6 +36,11 @@ Projects that use the FlowBlur effect show it as missing, so apply T Blur to tho
    `/Library/Application Support/Adobe/Common/Plug-ins/7.0/MediaCore/`, replacing any earlier
    copy there. It also removes `FlowBlur.plugin` from that folder if FlowBlur is installed.
 5. Start Premiere Pro. The effect is in the Effects panel under Video Effects, T Blur.
+
+### Upgrading from FlowBlur
+
+T Blur was called FlowBlur through version 0.6.0. The installer removes FlowBlur. If a
+project lists FlowBlur as a missing effect, apply T Blur to those clips again.
 
 ### Uninstall
 
@@ -253,8 +257,7 @@ emptied when the Mac restarts.
 
 ## Known limitations
 
-- Apple Silicon Macs only.
-- Tested only with Premiere Pro 2027.
+- Intel Macs are unsupported. We haven't tested other versions of Premiere Pro.
 - On clips, previewing before export can change the blur slightly. In tests with 120 fps
   footage on a 24 fps timeline, T Blur sometimes used timeline frames instead of adjacent
   source frames after a preview. This also happens in 0.7.0.
