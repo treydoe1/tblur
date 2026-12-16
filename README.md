@@ -37,10 +37,7 @@ The example uses a **Blur Amount** of 2.0.
    copy there. It also removes `FlowBlur.plugin` from that folder if FlowBlur is installed.
 5. Start Premiere Pro. The effect is in the Effects panel under Video Effects, T Blur.
 
-### Upgrading from FlowBlur
 
-T Blur was called FlowBlur through version 0.6.0. The installer removes FlowBlur. If a
-project lists FlowBlur as a missing effect, apply T Blur to those clips again.
 
 ### Uninstall
 
